@@ -1,0 +1,154 @@
+<style>
+    :root {
+        --primary: #003876;
+        --secondary: #e2e8f0;
+        --accent: #f59e0b;
+        --white: #ffffff;
+    }
+    .tabs-container {
+        font-family: 'Segoe UI', sans-serif;
+        max-width: 950px;
+        margin: 20px auto;
+        border: 1px solid #cbd5e1;
+        border-radius: 12px;
+        background: var(--white);
+        overflow: hidden;
+        box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+    }
+    .tabs-header {
+        display: flex;
+        background: var(--secondary);
+        padding: 5px 5px 0 5px;
+        gap: 5px;
+    }
+    .tab-btn {
+        padding: 12px 20px;
+        border: none;
+        background: #cbd5e1;
+        cursor: pointer;
+        font-weight: bold;
+        color: #475569;
+        border-radius: 8px 8px 0 0;
+        transition: 0.3s;
+        font-size: 0.9rem;
+    }
+    .tab-btn:hover { background: #94a3b8; }
+    .tab-btn.active {
+        background: var(--white);
+        color: var(--primary);
+        border-bottom: 3px solid var(--primary);
+    }
+    .tab-content {
+        display: none;
+        padding: 30px;
+        animation: fadeIn 0.5s;
+    }
+    .tab-content.active { display: block; }
+    
+    .market-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        margin-bottom: 20px;
+    }
+    .market-card {
+        background: #f8fafc;
+        padding: 15px;
+        border-radius: 8px;
+        border-left: 4px solid var(--primary);
+    }
+    .app-box {
+        background: #fffbeb;
+        border: 1px solid var(--accent);
+        padding: 15px;
+        border-radius: 8px;
+        margin-top: 15px;
+    }
+    .app-box h4 { margin-top: 0; color: #92400e; }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
+<div class="tabs-container">
+    <div class="tabs-header">
+        <button class="tab-btn active" onclick="openTab(event, 'tab1')">Según Competencia</button>
+        <button class="tab-btn" onclick="openTab(event, 'tab2')">Según Naturaleza</button>
+        <button class="tab-btn" onclick="openTab(event, 'tab3')">Según Territorio</button>
+        <button class="tab-btn" onclick="openTab(event, 'tab4')">Según Cliente</button>
+    </div>
+
+    <div id="tab1" class="tab-content active">
+        <h3>Estructuras de Mercado Financiero</h3>
+        <div class="market-grid">
+            <div class="market-card">
+                <strong>Competencia Perfecta:</strong> Muchos participantes, producto homogéneo (ej. divisas), libre entrada y precio-aceptantes.
+            </div>
+            <div class="market-card">
+                <strong>Competencia Monopolística:</strong> Muchos participantes con productos diferenciados (ej. tarjetas de crédito con beneficios).
+            </div>
+            <div class="market-card">
+                <strong>Oligopolio:</strong> Pocos vendedores dominantes e interdependencia (ej. banca tradicional).
+            </div>
+            <div class="market-card">
+                <strong>Monopolio:</strong> Un solo oferente, sin sustitutos (ej. ciertos servicios de infraestructura financiera única).
+            </div>
+        </div>
+        <div class="app-box">
+            <h4>💡 Aplicación en Colombia</h4>
+            <p>El mercado de divisas es casi de competencia perfecta por su homogeneidad. En contraste, el mercado bancario es un <strong>oligopolio</strong> donde 4 bancos dominan el 60% de los activos.</p>
+        </div>
+    </div>
+
+    <div id="tab2" class="tab-content">
+        <h3>Naturaleza de los Bienes Financieros</h3>
+        <p>Los productos financieros se clasifican según su tiempo de vida y función en el ciclo económico:</p>
+        <ul>
+            <li><strong>Duraderos:</strong> Los CDTs (tienen vigencia y permanencia definida).</li>
+            <li><strong>No Duraderos:</strong> Cuentas de ahorro (debido al uso diario y liquidez inmediata del saldo).</li>
+            <li><strong>Intermedios:</strong> Préstamos entre empresas para capital de trabajo.</li>
+            <li><strong>Finales:</strong> Créditos de consumo para adquisición de bienes por parte del hogar.</li>
+        </ul>
+    </div>
+
+    <div id="tab3" class="tab-content">
+        <h3>Área Geográfica del Mercado</h3>
+        <div class="market-grid">
+            <div class="market-card"><strong>Local:</strong> Cooperativa de barrio en Cartagena.</div>
+            <div class="market-card"><strong>Regional:</strong> Corporaciones financieras enfocadas en la Región Caribe.</div>
+            <div class="market-card"><strong>Nacional:</strong> Red comercial de Bancolombia en todo el país.</div>
+            <div class="market-card"><strong>Internacional:</strong> Compra de bonos del Estado por fondos extranjeros.</div>
+        </div>
+    </div>
+
+    <div id="tab4" class="tab-content">
+        <h3>Tipo de Cliente y Regulación</h3>
+        <div class="market-grid">
+            <div class="market-card">
+                <strong>Consumidores (Retail):</strong> Personas naturales. Productos: Seguros de vida, cuentas de nómina.
+            </div>
+            <div class="market-card">
+                <strong>B2B (Corporativo):</strong> Empresas. Productos: Tesorería, cobertura cambiaria (forwards), grandes créditos.
+            </div>
+        </div>
+        <div class="app-box">
+            <h4>🏦 Regulación SFC</h4>
+            <p>La Superintendencia Financiera establece normas diferenciadas: mayor protección al consumidor minorista y reglas de solvencia complejas para el mercado mayorista.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openTab(evt, tabName) {
+        var i, tabcontent, tablinks;
+        tabcontent = document.getElementsByClassName("tab-content");
+        for (i = 0; i < tabcontent.length; i++) { tabcontent[i].style.display = "none"; tabcontent[i].className = tabcontent[i].className.replace(" active", ""); }
+        tablinks = document.getElementsByClassName("tab-btn");
+        for (i = 0; i < tablinks.length; i++) { tablinks[i].className = tablinks[i].className.replace(" active", ""); }
+        document.getElementById(tabName).style.display = "block";
+        document.getElementById(tabName).className += " active";
+        evt.currentTarget.className += " active";
+    }
+</script>
